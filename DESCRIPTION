@@ -21,4 +21,5 @@ BugReports: https://github.com/sperfu/findGSEP/issues
 Suggests: 
     knitr,
     rmarkdown,
+    testthat
 VignetteBuilder: knitr

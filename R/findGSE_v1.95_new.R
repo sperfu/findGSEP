@@ -724,7 +724,7 @@ findGSE_raw <- function(histo="", sizek=0, outdir="", exp_hom=0, species="")
             message(paste("    Warning: data does not follow assumed distribution anymore at itr ",
                       itr, ", fitting stopped.\n", sep=""))
             normal  <- 0
-            if(myyfit==0 && itr==1)
+            if(itr == 1L && length(myyfit) == 1L && isTRUE(myyfit == 0))
             {
               v<-optim(par=c(1, 1, 1),
                        fn=error_minimize3_raw, x=x, end=end,
@@ -789,7 +789,7 @@ findGSE_raw <- function(histo="", sizek=0, outdir="", exp_hom=0, species="")
           {
             message(paste("    Note on hom fitting: fitting stopped at iter ",
                       itr, ", expected: ", totalitr, "\n",sep=""))
-            if(myyfit==0 && itr==1)
+            if(itr == 1L && length(myyfit) == 1L && isTRUE(myyfit == 0))
             {
               v<-optim(par=c(1, 1, 1),
                        fn=error_minimize3_raw, x=x, end=end,
@@ -1016,7 +1016,7 @@ findGSE_raw <- function(histo="", sizek=0, outdir="", exp_hom=0, species="")
               het_end_for_mean <- first_peak_pos
               het_end_for_mean <- min(het_end_for_mean, length(dr[,1])) ####
               xtmp             <- rep(1:het_end_for_mean,ceiling(abs(round(hetfit[1:het_end_for_mean]))/1000))
-              first_mean_raw   <- 2*mean(xtmp[xtmp>=1 && xtmp<=het_end_for_mean])
+              first_mean_raw   <- 2*mean(xtmp[xtmp>=1 & xtmp<=het_end_for_mean])
             }else
               if(het_observed && only_one_hom_peak) # caution: expert suppl.
               {
